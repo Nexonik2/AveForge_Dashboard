@@ -1,0 +1,17 @@
+<section x-data="{ isOpen: true }" class="bg-forge-panel border border-forge-line rounded-xl shadow-lg overflow-hidden flex flex-col">
+    
+    <header @click="isOpen = !isOpen" class="p-4 border-b border-forge-line/30 flex justify-between items-center cursor-pointer hover:bg-forge-panelSoft transition-colors select-none">
+        <h2 class="text-lg font-bold text-slate-200">{{title}}</h2>
+        
+        <svg :class="isOpen ? 'rotate-180' : 'rotate-0'" class="w-5 h-5 text-slate-400 transition-transform duration-300 transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+        </svg>
+    </header>
+
+    <div x-show="isOpen" x-collapse x-cloak>
+        <div class="p-5">
+            {{> @partial-block }}
+        </div>
+    </div>
+
+</section>

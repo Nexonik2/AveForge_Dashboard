@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AaveForge Tracker | Modular</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forge: {
+                            bg: '#09090b',
+                            panel: '#18181b',
+                            panelSoft: '#27272a',
+                            line: '#3f3f46',
+                            accent: '#e4e4e7'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        [x-cloak] { display: none !important; }
+        body { background: radial-gradient(circle at top left, #10142d, #080b18); }
+    </style>
+</head>
+<body class="text-slate-200 min-h-screen p-4 md:p-8 font-sans antialiased" x-data="dashboardApp()">
+
+    <div x-show="isLoading" class="flex flex-col justify-center items-center h-[60vh]">
+        <div class="w-12 h-12 border-4 border-forge-line border-t-forge-accent rounded-full animate-spin"></div>
+        <p class="mt-4 text-forge-accent animate-pulse font-medium">Initializing Tracker Uplink...</p>
+    </div>
+
+    <div x-cloak x-show="error" class="max-w-2xl mx-auto mt-20 bg-red-900/30 border border-red-500/50 p-6 rounded-xl">
+        <h2 class="text-xl font-bold text-red-400 mb-2">System Error</h2>
+        <p class="text-red-200" x-text="error"></p>
+    </div>
+
+    <div x-cloak x-show="!isLoading && !error" class="max-w-[1360px] mx-auto space-y-6">
+        
+        <header x-show="activeView === 'home'" class="bg-forge-panel border border-forge-line rounded-xl p-5 shadow-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4 relative z-50 overflow-visible">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-forge-accent to-blue-600/20"></div>
+            
+            <div>
+                <h1 class="text-2xl md:text-3xl font-bold tracking-tight">AveForge Dashboard</h1>
+                <p class="text-slate-400 text-sm mt-1">Snapshot: <span x-text="metrics?.summary?.generated_at_utc ? new Date(metrics.summary.generated_at_utc).toLocaleString() : 'Unknown'"></span></p>
+            </div>
+            
+            <div class="relative w-full md:w-96" @click.away="isSearchOpen = false">
+                <input type="text" x-model="searchQuery" @focus="isSearchOpen = true" placeholder="Search player nickname..." class="w-full bg-[#0b121b] border border-forge-line rounded-lg px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-forge-accent transition-colors shadow-inner">
+                
+                <div x-show="isSearchOpen && searchQuery.length > 0" x-transition class="absolute top-full left-0 w-full mt-2 bg-[#050b1a] border border-forge-line rounded-lg shadow-2xl max-h-72 overflow-y-auto z-50">
+                    <template x-if="searchResults.length === 0">
+                        <div class="p-4 text-sm text-slate-500 text-center">No matching players found.</div>
+                    </template>
+                    <template x-for="player in searchResults" :key="player.id">
+                        <button @click="selectPlayer(player); isSearchOpen = false; searchQuery = ''" class="w-full text-left p-3 hover:bg-forge-panelSoft border-b border-forge-line/40 last:border-0 transition-colors flex justify-between items-center group">
+                            <div>
+                                <div class="font-bold text-slate-200 text-sm group-hover:text-forge-accent transition-colors" x-text="player.user_name"></div>
+                                <div class="text-xs text-slate-400 mt-0.5" x-text="'Level ' + player.level + ' | ' + player.title"></div>
+                            </div>
+                            <div class="text-xs font-bold text-forge-accent bg-forge-accent/10 px-2 py-1 rounded" x-text="'#' + player.rank_all"></div>
+                        </button>
+                    </template>
+                </div>
+            </div>
+        </header>
+
+        <main x-show="activeView === 'home'" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-9 space-y-6">
+                {{> kpis }}
+                {{> chart }}
+                {{> analytics }}
+            </div>
+            
+            <div class="lg:col-span-3 h-full flex flex-col">
+                {{> leaderboard }}
+            </div>
+        </main>
+
+        <div x-show="activeView === 'profile'" x-transition class="space-y-6">
+            {{> profile }}
+        </div>
+
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

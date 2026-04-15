@@ -1,0 +1,26 @@
+{{#> collapse-wrapper title="Global Stats" }}
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <article class="bg-[#0b121b] border border-forge-line/50 rounded-xl p-5 flex flex-col">
+            <h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">Mech Distribution</h3>
+            <div class="relative h-48 w-full">
+                <canvas id="mechChart"></canvas>
+            </div>
+        </article>
+
+        <article class="bg-[#0b121b] border border-forge-line/50 rounded-xl p-5 flex flex-col">
+            <h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">Battle Outcomes</h3>
+            <div class="relative h-48 w-full">
+                <canvas id="battleChart"></canvas>
+            </div>
+        </article>
+
+        <article class="bg-[#0b121b] border border-forge-line/50 rounded-xl p-5 flex flex-col lg:col-span-2">
+            <h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">Player Level Curve</h3>
+            <div class="relative h-56 w-full">
+                <canvas id="levelChart"></canvas>
+            </div>
+        </article>
+
+    </div>
+{{/collapse-wrapper}}

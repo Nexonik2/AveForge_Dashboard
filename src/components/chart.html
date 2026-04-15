@@ -1,0 +1,55 @@
+{{#> collapse-wrapper title="Trends" }}
+    
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-forge-line/30 pb-4 mb-4 gap-4">
+        
+        <div class="flex gap-2 overflow-x-auto w-full md:w-auto">
+            <button @click="setChart('activity')" 
+                    :class="activeChart === 'activity' ? 'bg-forge-accent/10 text-forge-accent border-forge-accent/40 font-bold' : 'hover:bg-forge-panelSoft text-slate-400 border-transparent'" 
+                    class="px-4 py-1.5 border rounded-lg text-sm transition-colors whitespace-nowrap">
+                Player Activity
+            </button>
+            
+            <button @click="setChart('orders')" 
+                    :class="activeChart === 'orders' ? 'bg-forge-accent/10 text-forge-accent border-forge-accent/40 font-bold' : 'hover:bg-forge-panelSoft text-slate-400 border-transparent'" 
+                    class="px-4 py-1.5 border rounded-lg text-sm transition-colors whitespace-nowrap">
+                Orders & Revenue
+            </button>
+            
+            <button @click="setChart('marketplace')" 
+                    :class="activeChart === 'marketplace' ? 'bg-forge-accent/10 text-forge-accent border-forge-accent/40 font-bold' : 'hover:bg-forge-panelSoft text-slate-400 border-transparent'" 
+                    class="px-4 py-1.5 border rounded-lg text-sm transition-colors whitespace-nowrap">
+                Marketplace Volume
+            </button>
+
+            <button @click="setChart('lootboxes')" 
+                    :class="activeChart === 'lootboxes' ? 'bg-forge-accent/10 text-forge-accent border-forge-accent/40 font-bold' : 'hover:bg-forge-panelSoft text-slate-400 border-transparent'" 
+                    class="px-4 py-1.5 border rounded-lg text-sm transition-colors whitespace-nowrap">
+                Lootboxes
+            </button>
+        </div>
+
+        <div class="flex gap-1 bg-[#0b121b] border border-forge-line/50 p-1 rounded-lg flex-shrink-0">
+            <button @click="setTimeframe(7)" 
+                    :class="timeframe === 7 ? 'bg-forge-panelSoft text-forge-accent shadow-sm' : 'text-slate-400 hover:text-slate-300'" 
+                    class="px-3 py-1 rounded text-xs font-semibold transition-all">
+                7D
+            </button>
+            <button @click="setTimeframe(30)" 
+                    :class="timeframe === 30 ? 'bg-forge-panelSoft text-forge-accent shadow-sm' : 'text-slate-400 hover:text-slate-300'" 
+                    class="px-3 py-1 rounded text-xs font-semibold transition-all">
+                30D
+            </button>
+            <button @click="setTimeframe(90)" 
+                    :class="timeframe === 90 ? 'bg-forge-panelSoft text-forge-accent shadow-sm' : 'text-slate-400 hover:text-slate-300'" 
+                    class="px-3 py-1 rounded text-xs font-semibold transition-all">
+                90D
+            </button>
+        </div>
+
+    </div>
+
+    <div class="relative h-[300px] w-full">
+        <canvas id="mainChart"></canvas>
+    </div>
+
+{{/collapse-wrapper}}

@@ -1,0 +1,149 @@
+<div class="space-y-6">
+
+    <section class="bg-forge-panel border border-forge-line rounded-xl flex flex-col shadow-lg overflow-hidden">
+        
+        <div class="p-4 bg-blue-400 flex justify-between items-center select-none border-b border-blue-500">
+            <h2 class="text-sm font-black text-slate-900 uppercase tracking-widest">Player Profile</h2>
+        </div>
+
+        <div class="p-5 flex flex-wrap gap-4 bg-[#09090b]">
+
+            <article class="bg-[#0b121b] border border-forge-accent/40 rounded-xl p-4 flex flex-col justify-center items-center min-w-[90px] shadow-sm">
+                <span class="text-[10px] text-forge-accent uppercase tracking-widest font-bold mb-1">Rank</span>
+                <span class="text-3xl font-black drop-shadow-md" 
+                      :class="{
+                          'text-yellow-400': selectedProfile?.rank_all === 1,
+                          'text-slate-300': selectedProfile?.rank_all === 2,
+                          'text-orange-400': selectedProfile?.rank_all === 3,
+                          'text-slate-200': selectedProfile?.rank_all > 3 || !selectedProfile?.rank_all
+                      }"
+                      x-text="'#' + (selectedProfile?.rank_all || '-')"></span>
+            </article>
+
+            <article class="bg-[#0b121b] border border-forge-line/50 rounded-xl p-4 flex flex-col justify-center flex-grow shadow-sm">
+                <span class="text-3xl font-black text-slate-200 tracking-tight truncate" x-text="selectedProfile?.user_name"></span>
+                <span class="text-xs text-slate-400 mt-1 font-bold tracking-widest uppercase truncate" x-text="selectedProfile?.title || 'Operator'"></span>
+            </article>
+
+            <article class="bg-[#0b121b] border border-forge-line/50 rounded-xl p-4 flex flex-col justify-center items-center min-w-[90px] shadow-sm">
+                <span class="text-[10px] text-slate-400 uppercase tracking-widest font-bold mb-1">Level</span>
+                <span class="text-3xl font-black text-slate-200" x-text="selectedProfile?.level || '-'"></span>
+            </article>
+
+            <article class="bg-[#0b121b] border border-forge-line/50 rounded-xl p-4 flex flex-col justify-center items-center min-w-[120px] shadow-sm">
+                <span class="text-[10px] text-slate-400 uppercase tracking-widest font-bold mb-1">Global Rank</span>
+                <span class="text-2xl font-bold text-slate-200" x-text="'Top ' + (selectedProfile?.top_percent_all || 0) + '%'"></span>
+            </article>
+
+            <article class="bg-[#0b121b] border border-forge-line/50 rounded-xl p-4 flex flex-col justify-center items-center min-w-[110px] shadow-sm">
+                <span class="text-[10px] text-slate-400 uppercase tracking-widest font-bold mb-1">Win %</span>
+                <span class="text-2xl font-bold text-blue-400" x-text="formatValue(selectedProfile?.win_rate_pct, 'pct')"></span>
+            </article>
+
+            <article class="bg-[#0b121b] border border-forge-line/50 rounded-xl p-4 flex flex-col justify-center items-center min-w-[160px] shadow-sm">
+                <span class="text-[10px] text-slate-400 uppercase tracking-widest font-bold mb-1">Primary Mech</span>
+                <span class="text-lg font-bold text-slate-200 text-center truncate" x-text="selectedProfile?.mech_name || 'Unknown'"></span>
+            </article>
+
+            <article class="bg-[#0b121b] border border-forge-line/50 rounded-xl p-4 flex flex-col justify-center min-w-[200px] space-y-2.5 shadow-sm">
+                <div class="flex justify-between items-center gap-4">
+                    <span class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Account Created</span>
+                    <span class="text-xs font-mono text-slate-300 font-medium" x-text="selectedProfile?.created_day || '-'"></span>
+                </div>
+                <div class="flex justify-between items-center gap-4">
+                    <span class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Last Login</span>
+                    <span class="text-xs font-mono text-slate-300 font-medium" x-text="selectedProfile?.last_login_day || '-'"></span>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <div>
+        <button @click="goHome()" class="px-4 py-2 bg-[#0b121b] border border-forge-line/50 rounded-lg text-slate-400 hover:text-slate-200 hover:border-forge-line transition-colors text-sm font-semibold flex items-center gap-2 w-fit shadow-sm">
+            ← Back to Dashboard
+        </button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <div class="lg:col-span-4 flex flex-col gap-6">
+            
+            {{#> collapse-wrapper title="Financials & Market" }}
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center border-b border-forge-line/30 pb-2">
+                        <span class="text-xs text-slate-400 uppercase tracking-widest">Store Spent (ETH)</span>
+                        <span class="text-sm font-bold text-slate-200" x-text="selectedProfile?.orders_eth_spent"></span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-forge-line/30 pb-2">
+                        <span class="text-xs text-slate-400 uppercase tracking-widest">Lootboxes Bought</span>
+                        <span class="text-sm font-bold text-slate-200" x-text="selectedProfile?.lootboxes_purchased"></span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-slate-400 uppercase tracking-widest">Market Buys/Sells</span>
+                        <span class="text-sm font-bold text-slate-200">
+                            <span class="text-emerald-400" x-text="selectedProfile?.market_buys"></span> / <span class="text-rose-400" x-text="selectedProfile?.market_sells"></span>
+                        </span>
+                    </div>
+                </div>
+            {{/collapse-wrapper}}
+
+            {{#> collapse-wrapper title="Inventory Status" }}
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center border-b border-forge-line/30 pb-2">
+                        <span class="text-xs text-slate-400 uppercase tracking-widest">Items (Eq / Total)</span>
+                        <span class="text-sm font-bold text-slate-200">
+                            <span x-text="selectedProfile?.equipped_item_rows || 0"></span> / <span x-text="selectedProfile?.player_item_rows || 0"></span>
+                        </span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-forge-line/30 pb-2">
+                        <span class="text-xs text-slate-400 uppercase tracking-widest">Modules (Eq / Total)</span>
+                        <span class="text-sm font-bold text-slate-200">
+                            <span x-text="selectedProfile?.equipped_module_rows || 0"></span> / <span x-text="selectedProfile?.player_module_rows || 0"></span>
+                        </span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-slate-400 uppercase tracking-widest">Active Listings</span>
+                        <span class="text-sm font-bold text-forge-accent" x-text="(selectedProfile?.listed_item_rows || 0) + (selectedProfile?.listed_module_rows || 0)"></span>
+                    </div>
+                </div>
+            {{/collapse-wrapper}}
+
+        </div>
+
+        <div class="lg:col-span-8 flex flex-col">
+            {{#> collapse-wrapper title="Recent Activity Feed" }}
+                <div class="max-h-[450px] overflow-y-auto pr-2 custom-scrollbar">
+                    <template x-if="!selectedProfile?.recent_activity || selectedProfile.recent_activity.length === 0">
+                        <div class="p-4 text-sm text-slate-500 text-center">No recent activity found.</div>
+                    </template>
+                    
+                    <div class="space-y-2">
+                        <template x-for="(action, index) in selectedProfile?.recent_activity" :key="index">
+                            <div class="bg-[#050b1a] border border-forge-line/30 rounded-lg p-3 flex justify-between items-center hover:border-forge-line/60 transition-colors">
+                                <div class="flex items-center gap-4">
+                                    <div class="text-xs font-mono text-slate-500 w-24" x-text="action.day"></div>
+                                    <div class="px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider w-24 text-center"
+                                         :class="{
+                                             'bg-amber-500/10 text-amber-500': action.kind === 'order',
+                                             'bg-emerald-500/10 text-emerald-400': action.kind === 'market_buy',
+                                             'bg-blue-500/10 text-blue-400': action.kind === 'market_sell',
+                                             'bg-slate-500/10 text-slate-400': !['order', 'market_buy', 'market_sell'].includes(action.kind)
+                                         }"
+                                         x-text="action.kind.replace('_', ' ')">
+                                    </div>
+                                    <div class="text-sm text-slate-200 capitalize font-medium" x-text="action.label"></div>
+                                </div>
+                                <div class="text-sm font-mono text-slate-400" x-show="action.value_eth > 0">
+                                    <span class="text-slate-200" x-text="action.value_eth"></span> ETH
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            {{/collapse-wrapper}}
+        </div>
+        
+    </div>
+
+</div>

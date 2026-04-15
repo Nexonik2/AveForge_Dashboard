@@ -1,0 +1,30 @@
+{{#> collapse-wrapper title="KPIs" }}
+    <div class="flex gap-2 border-b border-forge-line/30 pb-4 mb-4 overflow-x-auto">
+        <template x-for="(metricsList, category) in metrics?.top_tables || {}" :key="category">
+            <button @click="setKpiCategory(category)" 
+                    :class="activeKpiCategory === category ? 'bg-forge-accent/10 text-forge-accent border-forge-accent/40 font-bold' : 'hover:bg-forge-panelSoft text-slate-400 border-transparent'" 
+                    class="px-4 py-1.5 border rounded-lg text-sm transition-colors whitespace-nowrap capitalize"
+                    x-text="category.replace('_', ' ')">
+            </button>
+        </template>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <template x-for="(item, index) in metrics?.top_tables[activeKpiCategory] || []" :key="index">
+            <article class="bg-[#0b121b] border border-forge-line/50 rounded-lg p-4 flex flex-col justify-between hover:border-forge-accent/40 transition-colors">
+                <p class="text-[10px] text-slate-400 uppercase tracking-widest font-semibold truncate" 
+                   :title="item.label" 
+                   x-text="item.label"></p>
+                
+                <p class="text-2xl font-bold text-forge-accent mt-1" 
+                   x-text="formatValue(item.value, item.format)"></p>
+            </article>
+        </template>
+
+        <template x-if="!metrics?.top_tables || Object.keys(metrics.top_tables).length === 0">
+            <div class="col-span-full text-center text-sm text-slate-500 py-4">
+                Awaiting telemetry data...
+            </div>
+        </template>
+    </div>
+{{/collapse-wrapper}}
